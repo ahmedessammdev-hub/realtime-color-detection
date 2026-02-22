@@ -1,0 +1,64 @@
+[
+    {
+        "label": "cv2",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "cv2",
+        "description": "cv2",
+        "detail": "cv2",
+        "documentation": {}
+    },
+    {
+        "label": "numpy",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "numpy",
+        "description": "numpy",
+        "detail": "numpy",
+        "documentation": {}
+    },
+    {
+        "label": "getLimits",
+        "importPath": "utils",
+        "description": "utils",
+        "isExtraImport": true,
+        "detail": "utils",
+        "documentation": {}
+    },
+    {
+        "label": "color",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "color = [0, 255, 255]  # BGR yellow color\nlower, upper = getLimits(color)\nprint(\"Lower HSV:\", lower)\nprint(\"Upper HSV:\", upper)\ncap = cv2.VideoCapture('yello objects.mp4')\nkernel = np.ones((3, 3), np.uint8)\nwhile True:\n    ret, frame = cap.read()\n    if not ret:\n        print(\"Failed to grab frame\")",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "cap",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "cap = cv2.VideoCapture('yello objects.mp4')\nkernel = np.ones((3, 3), np.uint8)\nwhile True:\n    ret, frame = cap.read()\n    if not ret:\n        print(\"Failed to grab frame\")\n        break\n    # frame = cv2.flip(frame, 1)\n    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)\n    hsv = cv2.GaussianBlur(hsv, (5, 5), 0)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "kernel",
+        "kind": 5,
+        "importPath": "main",
+        "description": "main",
+        "peekOfCode": "kernel = np.ones((3, 3), np.uint8)\nwhile True:\n    ret, frame = cap.read()\n    if not ret:\n        print(\"Failed to grab frame\")\n        break\n    # frame = cv2.flip(frame, 1)\n    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)\n    hsv = cv2.GaussianBlur(hsv, (5, 5), 0)\n    mask = cv2.inRange(hsv, lower, upper)",
+        "detail": "main",
+        "documentation": {}
+    },
+    {
+        "label": "getLimits",
+        "kind": 2,
+        "importPath": "utils",
+        "description": "utils",
+        "peekOfCode": "def getLimits(color):\n    c = np.uint8([[color]])\n    hsvC=cv2.cvtColor(c, cv2.COLOR_BGR2HSV)\n    h = hsvC[0][0][0]\n    lower = np.array([max(0, h-10), 100, 100],dtype=np.uint8)\n    upper = np.array([min(179, h+10), 255, 255],dtype=np.uint8)\n    return lower, upper\n# test function\nif __name__ == \"__main__\":\n    # yellow color in BGR format",
+        "detail": "utils",
+        "documentation": {}
+    }
+]
